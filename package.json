@@ -1,0 +1,50 @@
+{
+  "name": "@yusukeshib/pi-uptime",
+  "version": "0.1.0",
+  "description": "pi process uptime in the TUI and the current time for the agent.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "uptime",
+    "time",
+    "clock"
+  ],
+  "license": "MIT",
+  "author": "Yusuke Shibata <yusukeshib@gmail.com>",
+  "homepage": "https://github.com/yusukeshib/pi-uptime#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yusukeshib/pi-uptime.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yusukeshib/pi-uptime/issues"
+  },
+  "type": "module",
+  "files": [
+    "index.ts",
+    "time.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check",
+    "release": "npm publish --access public"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@types/bun": "^1.3.0",
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
