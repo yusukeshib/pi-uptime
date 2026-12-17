@@ -21,14 +21,16 @@ pi install npm:@yusukeshib/pi-uptime
   ```
 
   - with each run started by a prompt;
-  - prefixed to steering and follow-up messages typed while it works
-    (commands starting with `/` are left alone);
-  - during a long run, at most once every 30 minutes, when a tool call starts.
+  - during a run, when a tool call starts: at the first one after a steering
+    or follow-up message typed while it works, and at most once every 30
+    minutes otherwise.
 
-  The note never goes into the system prompt, so the cached prompt prefix
-  stays stable. The periodic note is sent only when a tool call starts: a
-  model call follows anyway, while steering at the end of a run would start a
-  turn of its own. This works in every mode, RPC and print included.
+  The note is a hidden message of its own; text you type is never changed.
+  It never goes into the system prompt, so the cached prompt prefix stays
+  stable. During a run the note is sent only when a tool call starts: a
+  model call follows anyway, while a note queued at the end of a run (or
+  next to a typed steering message, with one-at-a-time delivery) would get
+  a model call of its own. This works in every mode, RPC and print included.
 
 ## Development
 
