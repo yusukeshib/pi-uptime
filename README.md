@@ -20,10 +20,10 @@ pi install npm:@yusukeshib/pi-uptime
   [now: 2026-12-16 20:25 -05:00 (Wed, America/New_York); pi uptime 1h 05m]
   ```
 
-  - with each run started by a prompt;
-  - during a run, when a tool call starts: at the first one after a steering
-    or follow-up message typed while it works, and at most once every 30
-    minutes otherwise.
+  at most once an hour, at the first chance after that:
+
+  - with a run started by a prompt;
+  - during a run, when a tool call starts.
 
   The note is a hidden message of its own; text you type is never changed.
   It never goes into the system prompt, so the cached prompt prefix stays
