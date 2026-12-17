@@ -2,8 +2,9 @@
  * Shows the pi process uptime below the editor and tells the agent the
  * current time.
  *
- * The agent gets a short hidden time note, never in the system prompt, so the
- * cached prompt prefix stays stable. A note goes out at most once per
+ * The agent gets a short time note, never in the system prompt, so the cached
+ * prompt prefix stays stable. The note is shown in the transcript as one dim
+ * line, so what the agent was told about the time is visible. A note goes out at most once per
  * NOTE_INTERVAL_MS, at the first chance after that:
  * - when a run starts, whatever started it (a prompt, a steering or follow-up
  *   message that wakes an idle agent, or an extension message);
@@ -14,6 +15,7 @@
  * have dropped the last one. Typed text itself is never changed.
  */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { Text } from "@earendil-works/pi-tui";
 import { formatUptime, timeNote } from "./time.ts";
 
 const NOTE_INTERVAL_MS = 10 * 60 * 1000;
@@ -21,6 +23,11 @@ const NOTE_TYPE = "pi-uptime";
 const WIDGET_KEY = "pi-uptime";
 
 export default function uptimeExtension(pi: ExtensionAPI) {
+pi.registerMessageRenderer(NOTE_TYPE, (message, options, theme) => {
+const text = typeof message.content === "string" ? message.content : message.content.map((part) => (part.type === "text" ? part.text : "")).join("");
+return new Text(theme.fg("dim", text), options.outputPad, 0);
+});
+
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let lastNoteAt = 0;
 
@@ -56,7 +63,7 @@ export default function uptimeExtension(pi: ExtensionAPI) {
 
 	pi.on("before_agent_start", () => {
 		if (!due()) return;
-		return { message: { customType: NOTE_TYPE, content: note(), display: false } };
+		return { message: { customType: NOTE_TYPE, content: note(), display: true } };
 	});
 
 	// Only after a completed turn with tool results: the next model call
@@ -65,7 +72,7 @@ export default function uptimeExtension(pi: ExtensionAPI) {
 	pi.on("turn_end", (event) => {
 		if (event.outcome !== "completed" || event.toolResults.length === 0 || !due()) return;
 		return {
-			entries: [...event.entries, { type: "custom_message", customType: NOTE_TYPE, content: note(), display: false }],
+			entries: [...event.entries, { type: "custom_message", customType: NOTE_TYPE, content: note(), display: true }],
 		};
 	});
 

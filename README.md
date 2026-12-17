@@ -14,7 +14,7 @@ pi install npm:@yusukeshib/pi-uptime
 - **Uptime widget.** Below the editor: `Uptime: 1h 05m`. Interactive sessions
   only.
 - **Current time for the agent.** Models do not know the time. The agent gets a
-  short hidden note such as
+  short note such as
 
   ```
   [now: 2026-12-16 20:25 -05:00 (Wed, America/New_York)]
@@ -27,8 +27,8 @@ pi install npm:@yusukeshib/pi-uptime
   - during a run, after a turn with tool results, so the agent sees time
     spent in tools, long waits included.
 
-  After compaction the next chance sends a note again. The note is a hidden
-  message of its own; text you type is never changed. It never goes into
+  After compaction the next chance sends a note again. The note is a
+  message of its own, shown in the transcript as one dim line; text you type is never changed. It never goes into
   the system prompt, so the cached prompt prefix stays stable. It never
   causes a model call of its own: during a run it is added only when tool
   results bring the next model call anyway. This works in every mode, RPC
