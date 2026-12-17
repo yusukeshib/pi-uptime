@@ -1,6 +1,6 @@
 {
   "name": "@yusukeshib/pi-uptime",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "pi process uptime in the TUI and the current time for the agent.",
   "keywords": [
     "pi-package",
