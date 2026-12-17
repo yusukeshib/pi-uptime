@@ -15,5 +15,5 @@ test("current time in local time with offset, weekday and zone", () => {
 
 test("note", () => {
 	const date = new Date(2026, 11, 16, 20, 5);
-	expect(timeNote(date, 3900, "Test/Zone")).toMatch(/^\[now: 2026-12-16 20:05 .+; pi uptime 1h 05m\]$/);
+	expect(timeNote(date, "Test/Zone")).toMatch(/^\[now: 2026-12-16 20:05 [+-]\d\d:\d\d \(Wed, Test\/Zone\)\]$/);
 });

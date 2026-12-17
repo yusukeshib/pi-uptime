@@ -27,7 +27,7 @@ export function formatNow(
 	);
 }
 
-/** The note the agent reads, e.g. `[now: 2026-12-16 20:25 -05:00 (Wed, America/New_York); pi uptime 1h 05m]`. */
-export function timeNote(date: Date, uptimeSeconds: number, zone?: string): string {
-	return `[now: ${formatNow(date, zone)}; pi uptime ${formatUptime(uptimeSeconds)}]`;
+/** The note the agent reads, e.g. `[now: 2026-12-16 20:25 -05:00 (Wed, America/New_York)]`. */
+export function timeNote(date: Date, zone?: string): string {
+	return `[now: ${formatNow(date, zone)}]`;
 }
