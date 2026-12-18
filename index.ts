@@ -13,20 +13,36 @@
  *   call is made: tool results bring that call anyway.
  * After compaction the next chance sends a note again, since the summary may
  * have dropped the last one. Typed text itself is never changed.
+ *
+ * When the agent settles (Pi will not continue on its own), a dim
+ * `[stopped: ...]` line is added to the transcript, so a session visited
+ * later shows when it stopped. It is a custom entry, which never reaches the
+ * model.
  */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Text } from "@earendil-works/pi-tui";
-import { formatUptime, timeNote } from "./time.ts";
+import { formatUptime, stoppedNote, timeNote } from "./time.ts";
 
 const NOTE_INTERVAL_MS = 10 * 60 * 1000;
 const NOTE_TYPE = "pi-uptime";
 const WIDGET_KEY = "pi-uptime";
+const STOPPED_TYPE = "pi-uptime-stopped";
+
+interface StoppedData {
+	at: number;
+	aborted: boolean;
+}
 
 export default function uptimeExtension(pi: ExtensionAPI) {
 pi.registerMessageRenderer(NOTE_TYPE, (message, options, theme) => {
 const text = typeof message.content === "string" ? message.content : message.content.map((part) => (part.type === "text" ? part.text : "")).join("");
 return new Text(theme.fg("dim", text), options.outputPad, 0);
 });
+
+	pi.registerEntryRenderer(STOPPED_TYPE, (entry, _options, theme) => {
+		const data = entry.data as StoppedData;
+		return new Text(theme.fg("dim", stoppedNote(new Date(data.at), data.aborted)), 1, 0);
+	});
 
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let lastNoteAt = 0;
@@ -74,6 +90,10 @@ return new Text(theme.fg("dim", text), options.outputPad, 0);
 		return {
 			entries: [...event.entries, { type: "custom_message", customType: NOTE_TYPE, content: note(), display: true }],
 		};
+	});
+
+	pi.on("agent_settled", (event) => {
+		pi.appendEntry<StoppedData>(STOPPED_TYPE, { at: Date.now(), aborted: event.aborted });
 	});
 
 	pi.on("session_compact", () => {

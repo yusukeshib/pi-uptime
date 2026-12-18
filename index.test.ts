@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { formatNow, formatUptime, timeNote } from "./time.ts";
+import { formatNow, formatUptime, stoppedNote, timeNote } from "./time.ts";
 
 test("uptime", () => {
 	expect(formatUptime(0)).toBe("0h 00m");
@@ -16,4 +16,10 @@ test("current time in local time with offset, weekday and zone", () => {
 test("note", () => {
 	const date = new Date(2026, 11, 16, 20, 5);
 	expect(timeNote(date, "Test/Zone")).toMatch(/^\[now: 2026-12-16 20:05 [+-]\d\d:\d\d \(Wed, Test\/Zone\)\]$/);
+});
+
+test("stopped note", () => {
+	const date = new Date(2026, 11, 16, 20, 5);
+	expect(stoppedNote(date, false, "Test/Zone")).toMatch(/^\[stopped: 2026-12-16 20:05 [+-]\d\d:\d\d \(Wed, Test\/Zone\)\]$/);
+	expect(stoppedNote(date, true, "Test/Zone")).toMatch(/^\[aborted: 2026-12-16 20:05 /);
 });

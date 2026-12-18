@@ -33,6 +33,16 @@ pi install npm:@yusukeshib/pi-uptime
   causes a model call of its own: during a run it is added only when tool
   results bring the next model call anyway. This works in every mode, RPC
   and print included.
+- **Stop time in the transcript.** When the agent settles (Pi will not
+  continue on its own), one dim line is added after the last output:
+
+  ```
+  [stopped: 2026-12-16 20:25 -05:00 (Wed, America/New_York)]
+  ```
+
+  or `[aborted: ...]` after Escape. Coming back to a session later, you see
+  when it stopped. It is a custom entry, so the model never sees it, and it is
+  kept in the session file, so it shows again when the session is reopened.
 
 ## Development
 
