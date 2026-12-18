@@ -31,3 +31,8 @@ export function formatNow(
 export function timeNote(date: Date, zone?: string): string {
 	return `[now: ${formatNow(date, zone)}]`;
 }
+
+/** The transcript line after a settled run, e.g. `[stopped: 2026-12-16 20:25 -05:00 (Wed, America/New_York)]`. */
+export function stoppedNote(date: Date, aborted: boolean, zone?: string): string {
+	return `[${aborted ? "aborted" : "stopped"}: ${formatNow(date, zone)}]`;
+}
