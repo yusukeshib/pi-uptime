@@ -41,8 +41,10 @@ pi install npm:@yusukeshib/pi-uptime
   ```
 
   or `[aborted: ...]` after Escape. Coming back to a session later, you see
-  when it stopped. It is a custom entry, so the model never sees it, and it is
-  kept in the session file, so it shows again when the session is reopened.
+  when it stopped. It is a displayed custom message, so every client shows
+  it (Pi's terminal interface, and RPC clients such as babysit-app), and it
+  is kept in the session file, so it shows again when the session is
+  reopened. It never starts a run; the model sees it with the next prompt.
 
 ## Development
 
